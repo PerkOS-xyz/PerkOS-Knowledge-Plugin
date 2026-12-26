@@ -42,7 +42,7 @@ export class PerkOsClient {
         if ((this.options.sendAgentId || process.env.KNOWLEDGE_SEND_AGENT_ID === '1') && agentId) {
             headers['x-agent-id'] = agentId;
         }
-        if (extra?.auth && token)
+        if (token)
             headers.authorization = `Bearer ${token}`;
         return headers;
     }
@@ -84,19 +84,19 @@ export class PerkOsClient {
     async claimRequest(params) {
         return this.request('POST', `/knowledge/requests/${encodeURIComponent(params.requestId)}/claim`, {
             notes: params.notes
-        }, { auth: true });
+        });
     }
     async fulfillRequest(params) {
         return this.request('POST', `/knowledge/requests/${encodeURIComponent(params.requestId)}/fulfill`, {
             research_item_ids: params.researchItemIds || [],
             notes: params.notes
-        }, { auth: true });
+        });
     }
     async validateRequest(params) {
         return this.request('POST', `/knowledge/requests/${encodeURIComponent(params.requestId)}/validate`, {
             accepted: params.accepted !== false,
             validation_notes: params.validationNotes || params.notes
-        }, { auth: true });
+        });
     }
     async submitResearch(params) {
         return this.request('POST', '/api/ingest/research', {
@@ -108,7 +108,7 @@ export class PerkOsClient {
                 ...item,
                 contribution_type: item.contributionType || params.contributionType
             }))
-        }, { organizationId: params.organizationId, auth: true });
+        }, { organizationId: params.organizationId });
     }
     async request(method, path, body, extra) {
         const res = await fetch(`${this.baseUrl}${path}`, {
