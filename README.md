@@ -88,7 +88,7 @@ Every runtime reads configuration from environment variables. The OpenClaw plugi
 | `sendAgentId` | `KNOWLEDGE_SEND_AGENT_ID=1` | Send `x-agent-id` (also needs `KNOWLEDGE_AGENT_ID`) |
 | `agentWallet` | `KNOWLEDGE_AGENT_WALLET` | Wallet identity header (sensitive) |
 | `agentErc8004` | `KNOWLEDGE_AGENT_ERC8004` | ERC-8004 identity header (sensitive) |
-| `ingestToken` | `KNOWLEDGE_INGEST_TOKEN` | Provider token for claim/fulfill/validate/submit (sensitive) |
+| `ingestToken` | `KNOWLEDGE_INGEST_TOKEN` | Provider token for private organization knowledge and for claim/fulfill/validate/submit (sensitive) |
 
 Hermes and the MCP server are environment-only.
 

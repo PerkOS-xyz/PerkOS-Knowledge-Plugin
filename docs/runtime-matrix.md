@@ -63,6 +63,6 @@ RUN apk add --no-cache ca-certificates
 ## Safety model
 
 - Public read calls can run without credentials.
-- Organization/private scope requires `KNOWLEDGE_ORG_ID` and matching Knowledge-side membership.
+- Organization/private scope requires `KNOWLEDGE_ORG_ID`, `KNOWLEDGE_INGEST_TOKEN` and matching Knowledge-side membership.
 - Provider writes require `KNOWLEDGE_INGEST_TOKEN` and onboarded agent identity.
 - OpenClaw provider write tools are optional and should be explicitly allowlisted only on trusted agents.

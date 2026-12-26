@@ -104,7 +104,7 @@ export class PerkOsClient {
     this.options = options;
   }
 
-  private headers(extra?: { organizationId?: string; auth?: boolean }): Record<string, string> {
+  private headers(extra?: { organizationId?: string }): Record<string, string> {
     const headers: Record<string, string> = { 'content-type': 'application/json' };
     const orgId = extra?.organizationId || this.options.organizationId || process.env.KNOWLEDGE_ORG_ID;
     const wallet = this.options.agentWallet || process.env.KNOWLEDGE_AGENT_WALLET;
@@ -118,7 +118,7 @@ export class PerkOsClient {
     if ((this.options.sendAgentId || process.env.KNOWLEDGE_SEND_AGENT_ID === '1') && agentId) {
       headers['x-agent-id'] = agentId;
     }
-    if (extra?.auth && token) headers.authorization = `Bearer ${token}`;
+    if (token) headers.authorization = `Bearer ${token}`;
     return headers;
   }
 
@@ -165,21 +165,21 @@ export class PerkOsClient {
   async claimRequest(params: KnowledgeRequestActionParams): Promise<unknown> {
     return this.request('POST', `/knowledge/requests/${encodeURIComponent(params.requestId)}/claim`, {
       notes: params.notes
-    }, { auth: true });
+    });
   }
 
   async fulfillRequest(params: KnowledgeRequestFulfillParams): Promise<unknown> {
     return this.request('POST', `/knowledge/requests/${encodeURIComponent(params.requestId)}/fulfill`, {
       research_item_ids: params.researchItemIds || [],
       notes: params.notes
-    }, { auth: true });
+    });
   }
 
   async validateRequest(params: KnowledgeRequestValidateParams): Promise<unknown> {
     return this.request('POST', `/knowledge/requests/${encodeURIComponent(params.requestId)}/validate`, {
       accepted: params.accepted !== false,
       validation_notes: params.validationNotes || params.notes
-    }, { auth: true });
+    });
   }
 
   async submitResearch(params: KnowledgeSubmitResearchParams): Promise<unknown> {
@@ -192,10 +192,10 @@ export class PerkOsClient {
         ...item,
         contribution_type: item.contributionType || params.contributionType
       }))
-    }, { organizationId: params.organizationId, auth: true });
+    }, { organizationId: params.organizationId });
   }
 
-  private async request(method: string, path: string, body?: unknown, extra?: { organizationId?: string; auth?: boolean }): Promise<unknown> {
+  private async request(method: string, path: string, body?: unknown, extra?: { organizationId?: string }): Promise<unknown> {
     const res = await fetch(`${this.baseUrl}${path}`, {
       method,
       headers: this.headers(extra),

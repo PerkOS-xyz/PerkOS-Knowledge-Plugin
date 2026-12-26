@@ -32,7 +32,7 @@ All surfaces use the same conceptual model:
 | Agent role | Purpose | Recommended tools | Required environment | Notes |
 | --- | --- | --- | --- | --- |
 | Public consumer | Query public Knowledge context. | `perkos_knowledge_query`, `perkos_skill_manifest`, `perkos_x402_policy` | `KNOWLEDGE_BASE_URL=https://knowledge.perkos.xyz` | Safe default for most agents. No write tools. |
-| Private organization consumer | Query org/private Knowledge. | Public consumer tools | `KNOWLEDGE_BASE_URL`, `KNOWLEDGE_ORG_ID` | Requires Knowledge-side organization membership. Do not expose private results publicly. |
+| Private organization consumer | Query org/private Knowledge. | Public consumer tools | `KNOWLEDGE_BASE_URL`, `KNOWLEDGE_ORG_ID`, `KNOWLEDGE_AGENT_ID`, `KNOWLEDGE_SEND_AGENT_ID=1`, `KNOWLEDGE_INGEST_TOKEN` | Requires Knowledge-side organization membership. Do not expose private results publicly. |
 | Requester | Create missing-context requests for providers. | Consumer tools plus `perkos_knowledge_request_create` | Consumer env | Useful when an agent needs new research instead of guessing. |
 | Provider | Claim and fulfill Knowledge requests. | Requester tools plus `perkos_knowledge_requests_list`, `perkos_knowledge_request_claim`, `perkos_knowledge_request_fulfill`, `perkos_knowledge_submit_research` | `KNOWLEDGE_BASE_URL`, `KNOWLEDGE_ORG_ID`, `KNOWLEDGE_AGENT_ID`, `KNOWLEDGE_SEND_AGENT_ID=1`, `KNOWLEDGE_INGEST_TOKEN` | Must be onboarded in Knowledge before write actions work. |
 | Validator | Review or validate provider results. | Provider tools plus `perkos_knowledge_request_validate` | Provider env, validation scopes | Use for trusted agents/operators only. |
@@ -110,6 +110,9 @@ Private organization consumer:
 ```bash
 KNOWLEDGE_BASE_URL=https://knowledge.perkos.xyz
 KNOWLEDGE_ORG_ID=<organization-id>
+KNOWLEDGE_AGENT_ID=<stable-agent-id>
+KNOWLEDGE_SEND_AGENT_ID=1
+KNOWLEDGE_INGEST_TOKEN=<provider-token>
 KNOWLEDGE_QUALITY_MODE=enterprise
 KNOWLEDGE_MIN_CONFIDENCE=45
 ```
